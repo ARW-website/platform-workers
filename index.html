@@ -36,6 +36,14 @@ body {
 }
 
 /* =========================
+   SCROLL FADE & SCALE CLASS
+========================= */
+.scroll-fade-item {
+    will-change: transform, opacity;
+    transform-origin: center center;
+}
+
+/* =========================
    NAVBAR
 ========================= */
 
@@ -136,14 +144,17 @@ section {
 
 .hero-content {
     max-width: 850px;
+    position: relative;
+    z-index: 1;
 }
 
 .hero h1 {
     position: relative;
-    font-size: 80px;
+    font-size: 108px;
     line-height: 1.4;
     font-weight: 1000;
     letter-spacing: -1px;
+    padding-bottom: 100px;
 }
 
 /* YELLOW TEXT */
@@ -168,6 +179,7 @@ section {
     box-shadow: 10px 10px 0 var(--yellow);
 
     transform-origin: center;
+    width: 1050px;
 }
 
 /* HERO ANIMATION */
@@ -233,13 +245,13 @@ section {
 }
 
 .spanchik:hover {
-    font-size: 25px;
+    font-size: 38px;
     color: #fff;
     background-color: #ffb000;
 }
 
 .flying-section {
-    min-height: 520px;
+    min-height: 720px;
     background-color: #e7e7e7;
 
     background-image: radial-gradient(
@@ -261,7 +273,7 @@ section {
     position: relative;
     z-index: 5;
 
-    width: min(650px, 80%);
+    width: 900px;
     padding: 45px 35px;
 
     background: var(--white);
@@ -270,7 +282,7 @@ section {
     box-shadow: 8px 8px 0 var(--yellow);
 
     text-align: center;
-    font-size: 20px;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1.4;
     
@@ -292,7 +304,7 @@ section {
     will-change: transform;
 
     z-index: 2;
-    opacity: 0.75;
+    opacity: 0.85;
 }
 
 .flying-post-card {
@@ -332,7 +344,7 @@ section {
     background: var(--yellow);
     display: flex;
     justify-content: center;
-    gap: 50px;
+    gap: 150px;
 }
 
 /* LEFT COLUMN */
@@ -342,7 +354,7 @@ section {
     position: relative;
     overflow: hidden;
     background: transparent;
-    width: 40%;
+    width: 30%;
     padding-left: 50px;
     padding-right: 50px;
     background-color: #fafafa;
@@ -398,6 +410,7 @@ section {
 
 .info-card {
     min-height: 350px;
+    width: 800px;
     padding: 40px;
 
     display: flex;
@@ -415,8 +428,7 @@ section {
 }
 
 .info-card p {
-    max-width: 500px;
-    font-size: 20px;
+    font-size: 27px;
     font-weight: 600;
     line-height: 1.6;
 }
@@ -452,7 +464,8 @@ section {
 
 .final-card {
     position: relative;
-    width: min(800px, 100%);
+    z-index: 1;
+    width: 1000px;
     padding: 55px 35px;
 
     background: var(--white);
@@ -463,11 +476,10 @@ section {
 
     text-align: justify;
     text-justify: inter-word;
-    margin-bottom: 70px;
 }
 
 .final-card p {
-    font-size: 20px;
+    font-size: 30px;
     font-weight: 600;
     line-height: 1.6;
 }
@@ -605,7 +617,8 @@ section {
 <section class="hero">
     <video autoplay muted loop src="bgvid.mp4"></video>
 
-    <div>
+    <!-- Добавили класс scroll-fade-item -->
+    <div class="hero-content scroll-fade-item">
 
         <h1>
             <span class="hero-yellow hero-step-1">
@@ -632,8 +645,9 @@ section {
 
 <section class="flying-section" id="flyingSection">
 
-    <div class="flying-title">
-        Platform workers insist on treating them as employees and providing respective benefits. They state that their current “self-employed” status entails numerous vulnerabilities, such as lack of legal and social protection, as well as immense travel expenses. Platform workers are also dissatisfied with the fact that platform employment is regulated under civil law. They claim that this enables platforms to make unilateral decisions, such as unjustified account suspensions or arbitrary salary reductions.
+    <!-- Добавили класс scroll-fade-item -->
+    <div class="flying-title scroll-fade-item">
+        <p><span class='spanchik'>Platform workers</span> insist on treating them as employees and providing respective benefits. They state that their current “self-employed” status entails numerous vulnerabilities, such as lack of legal and social protection, as well as immense travel expenses. Platform workers are also dissatisfied with the fact that platform employment is regulated under civil law. They claim that this enables platforms to make unilateral decisions, such as unjustified account suspensions or arbitrary salary reductions.</p>
     </div>
 
 </section>
@@ -658,7 +672,8 @@ section {
 
         <div class="resources-info">
 
-            <div class="info-card">
+            <!-- Добавили класс scroll-fade-item -->
+            <div class="info-card scroll-fade-item">
 
                 <p>
                     Therefore, platform workers believe that concluding employment contracts and receiving the status of an employee would mitigate the present issues. They are only afraid that employment contracts would entail higher taxes, which would reduce their net earnings. However, the workers refuse to compromise with lower pay to secure social protection. In a commentary to InformBuro, they say they want platforms themselves to cover all taxes, alongside other benefits, like a real employer. 
@@ -676,14 +691,16 @@ section {
 <section class="final-section">
     <video autoplay muted loop src="bgvid.mp4"></video>
 
-    <div class="final-card">
+    <!-- Добавили класс scroll-fade-item -->
+    <div class="final-card scroll-fade-item">
         <p>
             To pursue their goal, platform workers hold strikes. “We need to push platforms to treat us as employees, pay our taxes and other contributions…” said a courier during a Glovo strike in 2021. To make platforms enter the dialogue, they were ready to block the roads surrounding Glovo’s headquarters, during a particularly active demonstration. Many platform workers also complain about account suspensions after protests, which according to them, effectively deprives them of work.
         </p>
 
     </div>
 
-    <div class="final-card">
+    <!-- Добавили класс scroll-fade-item -->
+    <div class="final-card scroll-fade-item">
         <p>
             To pursue their goal, platform workers hold strikes. “We need to push platforms to treat us as employees, pay our taxes and other contributions…” said a courier during a Glovo strike in 2021. To make platforms enter the dialogue, they were ready to block the roads surrounding Glovo’s headquarters, during a particularly active demonstration. Many platform workers also complain about account suspensions after protests, which according to them, effectively deprives them of work.
         </p>
@@ -694,6 +711,64 @@ section {
 
 
 <script>
+
+/* ===================================
+   SCROLL SCALE & OPACITY EFFECT
+=================================== */
+
+const scrollItems = document.querySelectorAll('.scroll-fade-item');
+
+function updateScrollEffects() {
+    const windowHeight = window.innerHeight;
+    // Зона у краев экрана (в пикселях), в которой начинается уменьшение и затухание.
+    // 0.35 означает 35% от высоты экрана сверху и 35% снизу.
+    const fadeZone = windowHeight * 0.5; 
+    const minScale = 0.9; // Минимальный размер (75% от оригинала)
+
+    scrollItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        
+        // Используем центр элемента для плавного и симметричного расчета
+        const elementCenter = rect.top + rect.height / 2;
+        
+        let progress = 1; // 1 = полностью видим и в полном размере
+
+        // Если центр элемента приближается к ВЕРХНЕМУ краю экрана
+        if (elementCenter < fadeZone) {
+            // Когда центр доходит до 0 (верхний край), progress станет 0
+            progress = Math.max(0, elementCenter / fadeZone);
+        } 
+        // Если центр элемента приближается к НИЖНЕМУ краю экрана
+        else if (elementCenter > windowHeight - fadeZone) {
+            const distanceFromBottom = windowHeight - elementCenter;
+            progress = Math.max(0, distanceFromBottom / fadeZone);
+        }
+
+        // Применяем значения пропорционально прогрессу
+        const currentScale = minScale + (1 - minScale) * progress;
+        const currentOpacity = progress*2;
+
+        item.style.transform = `scale(${currentScale})`;
+        item.style.opacity = currentOpacity;
+    });
+}
+
+// Используем requestAnimationFrame для максимальной плавности при скролле
+let isScrolling = false;
+window.addEventListener('scroll', () => {
+    if (!isScrolling) {
+        window.requestAnimationFrame(() => {
+            updateScrollEffects();
+            isScrolling = false;
+        });
+        isScrolling = true;
+    }
+}, { passive: true });
+
+// Пересчитываем при изменении размера окна и при первой загрузке
+window.addEventListener('resize', updateScrollEffects);
+updateScrollEffects();
+
 
 /* ===================================
    FLYING POSTS
@@ -727,8 +802,6 @@ function createFlyingPost() {
     const wrapper = document.createElement('div');
     wrapper.className = 'flying-post';
 
-    // Random post text
-
     const post = postTexts[
         Math.floor(Math.random() * postTexts.length)
     ];
@@ -743,8 +816,6 @@ function createFlyingPost() {
 
     wrapper.appendChild(card);
 
-    // Random vertical position
-
     const maxTop = Math.max(
         0,
         flyingSection.clientHeight - 170
@@ -756,8 +827,6 @@ function createFlyingPost() {
 
     flyingSection.appendChild(wrapper);
 
-    // Start outside the left edge
-
     let position = -340;
 
     const speed = 1.1 + Math.random() * 0.5;
@@ -768,8 +837,6 @@ function createFlyingPost() {
 
         wrapper.style.transform =
             `translateX(${position}px)`;
-
-        // Remove after leaving screen
 
         if (position > window.innerWidth + 350) {
 
@@ -787,8 +854,6 @@ function createFlyingPost() {
 
 }
 
-// Generate posts less frequently
-
 function schedulePost() {
 
     createFlyingPost();
@@ -798,8 +863,6 @@ function schedulePost() {
     setTimeout(schedulePost, nextDelay);
 
 }
-
-// First post appears after a short delay
 
 setTimeout(schedulePost, 1500);
 
@@ -835,9 +898,6 @@ const hashtagNames = [
 
 ];
 
-
-// Generate initial hashtags
-
 function createHashtag(name) {
 
     const tag = document.createElement('div');
@@ -850,15 +910,9 @@ function createHashtag(name) {
 
 }
 
-
-// Fill the column initially
-
 function fillHashtags() {
 
     hashtagsTrack.innerHTML = '';
-
-    // Enough elements to cover the whole column
-    // plus an additional row below it
 
     let i = 0;
 
@@ -881,9 +935,6 @@ function fillHashtags() {
 }
 
 fillHashtags();
-
-
-// One shared animation for the entire track
 
 let hashtagPosition = 0;
 
@@ -910,10 +961,6 @@ function animateHashtags(timestamp) {
     hashtagsTrack.style.transform =
         `translateY(-${hashtagPosition}px)`;
 
-
-    // Once a complete row has moved out,
-    // remove the elements from that row.
-
     const firstTag = hashtagsTrack.firstElementChild;
 
     if (firstTag) {
@@ -929,8 +976,6 @@ function animateHashtags(timestamp) {
             firstRowTop + firstRowHeight + 14
         ) {
 
-            // Remove every tag belonging to the first row
-
             const children = [
                 ...hashtagsTrack.children
             ];
@@ -941,18 +986,13 @@ function animateHashtags(timestamp) {
 
             rowTags.forEach(tag => tag.remove());
 
-            // Keep the track position continuous
-
             hashtagPosition -= firstRowHeight + 14;
 
         }
 
     }
-
-
-    // Add new tags at the bottom when needed
-
-    if (
+    
+if (
         hashtagsTrack.scrollHeight <
         hashtagsWindow.clientHeight +
         hashtagPosition +
@@ -975,9 +1015,6 @@ function animateHashtags(timestamp) {
 }
 
 requestAnimationFrame(animateHashtags);
-
-
-// Recalculate layout when window size changes
 
 window.addEventListener('resize', () => {
 

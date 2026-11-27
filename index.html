@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlatformRights — Platform Workers</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900;1000&display=swap');
+
+:root {
+    --blue: #174b9b;
+    --dark-blue: #102e59;
+    --yellow: #ffb900;
+    --red: #ed3945;
+    --white: #fffefa;
+    --black: #171717;
+    --border: 2.5px solid var(--black);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blue);
+    color: var(--black);
+    overflow-x: hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    z-index: 1000;
+    top: 18px;
+    left: 5%;
+    width: 90%;
+    height: 60px;
+
+    background: white;
+    border: 3px solid var(--black);
+    border-radius: 9px;
+    box-shadow: 5px 5px 0 var(--yellow);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 1000;
+    letter-spacing: -1px;
+    transition: .5s;
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.logo:hover {
+    color: var(--yellow);
+    font-size: 28px;
+}
+
+.logo:hover span {
+    color: var(--black);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    transition: .2s;
+    align-self: center;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+    font-size: 25px;
+    text-decoration: underline;
+}
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section {
+    position: relative;
+    width: 100%;
+}
+
+/* =========================
+   FIRST BLOCK
+========================= */
+
+.hero {
+    min-height: 650px;
+    background: var(--blue);
+
+    display: flex;
+    align-items: center;
+    padding: 130px 8% 70px;
+    position: relative;
+}
+
+.hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: 0;
+    filter: blur(0.5px) brightness(0.8);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    position: relative;
+    font-size: 80px;
+    line-height: 1.4;
+    font-weight: 1000;
+    letter-spacing: -1px;
+}
+
+/* YELLOW TEXT */
+
+.hero-yellow {
+    display: inline-block;
+    color: var(--yellow);
+    -webkit-text-stroke: 7px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 10px 10px 0 var(--black);
+}
+
+.hero-highlight {
+    display: inline-block;
+    background: white;
+    color: var(--black);
+
+    border: 4px solid var(--black);
+    border-radius: 10px;
+
+    padding: 0px 5px 2px;
+    box-shadow: 10px 10px 0 var(--yellow);
+
+    transform-origin: center;
+}
+
+/* HERO ANIMATION */
+
+.hero-step-1,
+.hero-step-2,
+.hero-step-3 {
+    animation: focusPulse 3s ease-in-out infinite;
+}
+
+.hero-step-1 {
+    animation-delay: -1s;
+}
+
+.hero-step-2 {
+    animation-delay: -0.5s;
+}
+
+.hero-step-3 {
+    animation-delay: 0s;
+}
+
+@keyframes focusPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.1);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+}
+
+.legal-notice {
+    display: inline-block;
+    margin-top: 35px;
+
+    color: var(--yellow);
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    text-shadow: 3px 3px 0 var(--black);
+}
+
+/* =========================
+   SECOND BLOCK
+   FLYING POSTS
+========================= */
+
+.spanchik {
+    color: #ffb000;
+    background-color: #ffedc6;
+    height: 110%;
+    display: inline-block;
+    border-radius: 11px;
+    padding-left: 7px;
+    padding-right: 7px;
+    transition: 0.3s;
+}
+
+.spanchik:hover {
+    font-size: 25px;
+    color: #fff;
+    background-color: #ffb000;
+}
+
+.flying-section {
+    min-height: 520px;
+    background-color: #e7e7e7;
+
+    background-image: radial-gradient(
+        #505050 1px,
+        transparent 1px
+    );
+
+    background-size: 10px 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.flying-title {
+    position: relative;
+    z-index: 5;
+
+    width: min(650px, 80%);
+    padding: 45px 35px;
+
+    background: var(--white);
+    border: 4px solid var(--black);
+    border-radius: 17px;
+    box-shadow: 8px 8px 0 var(--yellow);
+
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* Flying post wrapper */
+
+.flying-post {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 320px;
+    height: 100%;
+
+    pointer-events: none;
+    will-change: transform;
+
+    z-index: 2;
+    opacity: 0.75;
+}
+
+.flying-post-card {
+    width: 100%;
+    padding: 18px;
+
+    background: rgba(255, 254, 250, 0.95);
+    border: var(--border);
+    border-radius: 14px;
+
+    box-shadow: 6px 6px 0 var(--yellow);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.flying-post-card .author {
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.flying-post-card p {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================
+   THIRD BLOCK
+   TWO COLUMNS
+========================= */
+
+.resources-section {
+    height: 650px;
+    background: var(--yellow);
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+/* LEFT COLUMN */
+
+.hashtags-column {
+    height: 650px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    width: 40%;
+    padding-left: 50px;
+    padding-right: 50px;
+    background-color: #fafafa;
+
+    background-image: radial-gradient(
+        #bdbdbd 1px,
+        transparent 1px
+    );
+
+    background-size: 10px 10px;
+}
+
+/* One moving track */
+
+.hashtags-track {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-content: flex-start;
+    align-items: center;
+
+    width: 100%;
+    gap: 14px 10px;
+
+    will-change: transform;
+}
+
+.hashtag {
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    padding: 10px 16px;
+
+    background: var(--white);
+    border: var(--border);
+    border-radius: 30px;
+
+    box-shadow: 4px 4px 0 var(--yellow);
+
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+/* RIGHT COLUMN */
+
+.resources-info {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-card {
+    min-height: 350px;
+    padding: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+    border: 4px solid var(--black);
+    border-radius: 17px;
+
+    box-shadow: 8px 8px 0 var(--black);
+
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.info-card p {
+    max-width: 500px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* =========================
+   FOURTH BLOCK
+========================= */
+
+.final-section {
+    min-height: 400px;
+    padding: 70px 7%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--dark-blue);
+}
+
+.final-section video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: 0;
+    filter: blur(0.5px) brightness(0.8);
+}
+
+.final-card {
+    position: relative;
+    width: min(800px, 100%);
+    padding: 55px 35px;
+
+    background: var(--white);
+    border: 4px solid var(--black);
+    border-radius: 18px;
+
+    box-shadow: 9px 9px 0 var(--yellow);
+
+    text-align: justify;
+    text-justify: inter-word;
+    margin-bottom: 70px;
+}
+
+.final-card p {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        padding: 12px 15px;
+        left: 3%;
+        width: 94%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 140px 6% 70px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 9vw, 58px);
+    }
+
+    .flying-section {
+        min-height: 480px;
+    }
+
+    .flying-title {
+        width: 85%;
+        padding: 30px 20px;
+    }
+
+    .flying-post {
+        width: 240px;
+    }
+
+    .resources-section {
+        padding: 60px 5%;
+    }
+
+    .resources-grid {
+        grid-template-columns: 1fr 1.4fr;
+        gap: 18px;
+    }
+
+    .hashtags-column {
+        height: 450px;
+    }
+
+    .hashtag {
+        font-size: 10px;
+        padding: 8px 11px;
+    }
+
+    .info-card {
+        padding: 20px;
+        min-height: 300px;
+    }
+
+    .info-card p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        top: 10px;
+        min-height: 55px;
+    }
+
+    .nav-links {
+        gap: 7px;
+    }
+
+    .nav-links a {
+        font-size: 8px;
+    }
+
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hashtags-column {
+        height: 300px;
+    }
+
+    .resources-info {
+        min-height: 300px;
+    }
+
+    .info-card {
+        min-height: 250px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a class="logo">
+        PLATFORM<span>RIGHTS</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="workers.html">Platform Workers</a>
+        <a href="platforms.html">Platforms</a>
+        <a href="legislators.html">Legislators</a>
+    </div>
+
+</nav>
+
+
+<!-- FIRST BLOCK -->
+
+<section class="hero">
+    <video autoplay muted loop src="bgvid.mp4"></video>
+
+    <div>
+
+        <h1>
+            <span class="hero-yellow hero-step-1">
+                What do
+            </span>
+            <br>
+
+            <span class="hero-highlight hero-step-2">
+                Platform Workers
+            </span>
+            <br>
+
+            <span class="hero-yellow hero-step-3">
+                think?
+            </span>
+        </h1>
+
+    </div>
+
+</section>
+
+
+<!-- SECOND BLOCK -->
+
+<section class="flying-section" id="flyingSection">
+
+    <div class="flying-title">
+        Platform workers insist on treating them as employees and providing respective benefits. They state that their current “self-employed” status entails numerous vulnerabilities, such as lack of legal and social protection, as well as immense travel expenses. Platform workers are also dissatisfied with the fact that platform employment is regulated under civil law. They claim that this enables platforms to make unilateral decisions, such as unjustified account suspensions or arbitrary salary reductions.
+    </div>
+
+</section>
+
+
+<!-- THIRD BLOCK -->
+
+<section class="resources-section">
+
+        <div class="hashtags-column" id="hashtagsWindow">
+
+            <div class="hashtags-track" id="hashtagsTrack">
+
+                <!-- Initial hashtags are generated by JS -->
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="resources-info">
+
+            <div class="info-card">
+
+                <p>
+                    Therefore, platform workers believe that concluding employment contracts and receiving the status of an employee would mitigate the present issues. They are only afraid that employment contracts would entail higher taxes, which would reduce their net earnings. However, the workers refuse to compromise with lower pay to secure social protection. In a commentary to InformBuro, they say they want platforms themselves to cover all taxes, alongside other benefits, like a real employer. 
+                </p>
+
+            </div>
+
+        </div>
+
+</section>
+
+
+<!-- FOURTH BLOCK -->
+
+<section class="final-section">
+    <video autoplay muted loop src="bgvid.mp4"></video>
+
+    <div class="final-card">
+        <p>
+            To pursue their goal, platform workers hold strikes. “We need to push platforms to treat us as employees, pay our taxes and other contributions…” said a courier during a Glovo strike in 2021. To make platforms enter the dialogue, they were ready to block the roads surrounding Glovo’s headquarters, during a particularly active demonstration. Many platform workers also complain about account suspensions after protests, which according to them, effectively deprives them of work.
+        </p>
+
+    </div>
+
+    <div class="final-card">
+        <p>
+            To pursue their goal, platform workers hold strikes. “We need to push platforms to treat us as employees, pay our taxes and other contributions…” said a courier during a Glovo strike in 2021. To make platforms enter the dialogue, they were ready to block the roads surrounding Glovo’s headquarters, during a particularly active demonstration. Many platform workers also complain about account suspensions after protests, which according to them, effectively deprives them of work.
+        </p>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* ===================================
+   FLYING POSTS
+=================================== */
+
+const flyingSection = document.getElementById('flyingSection');
+
+const postTexts = [
+
+    {
+        author: 'Written by: someone@someone',
+        text: 'Platform employment is changing the way people work. Digital platforms create new opportunities, but also raise important questions about workers rights.'
+    },
+
+    {
+        author: 'Written by: author@example.com',
+        text: 'Understanding the legal relationship between platforms and workers is essential for building a fair and balanced digital economy.'
+    },
+
+    {
+        author: 'Written by: researcher@example.com',
+        text: 'The future of platform work depends on finding a balance between flexibility, economic growth and social protection.'
+    }
+
+];
+
+let lastPostTime = 0;
+
+function createFlyingPost() {
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'flying-post';
+
+    // Random post text
+
+    const post = postTexts[
+        Math.floor(Math.random() * postTexts.length)
+    ];
+
+    const card = document.createElement('div');
+    card.className = 'flying-post-card';
+
+    card.innerHTML = `
+        <div class="author">${post.author}</div>
+        <p>${post.text}</p>
+    `;
+
+    wrapper.appendChild(card);
+
+    // Random vertical position
+
+    const maxTop = Math.max(
+        0,
+        flyingSection.clientHeight - 170
+    );
+
+    const randomTop = Math.random() * maxTop;
+
+    wrapper.style.paddingTop = randomTop + 'px';
+
+    flyingSection.appendChild(wrapper);
+
+    // Start outside the left edge
+
+    let position = -340;
+
+    const speed = 1.1 + Math.random() * 0.5;
+
+    function animate() {
+
+        position += speed;
+
+        wrapper.style.transform =
+            `translateX(${position}px)`;
+
+        // Remove after leaving screen
+
+        if (position > window.innerWidth + 350) {
+
+            wrapper.remove();
+
+            return;
+
+        }
+
+        requestAnimationFrame(animate);
+
+    }
+
+    requestAnimationFrame(animate);
+
+}
+
+// Generate posts less frequently
+
+function schedulePost() {
+
+    createFlyingPost();
+
+    const nextDelay = 5000;
+
+    setTimeout(schedulePost, nextDelay);
+
+}
+
+// First post appears after a short delay
+
+setTimeout(schedulePost, 1500);
+
+
+/* ===================================
+   MOVING HASHTAGS
+=================================== */
+
+const hashtagsWindow =
+    document.getElementById('hashtagsWindow');
+
+const hashtagsTrack =
+    document.getElementById('hashtagsTrack');
+
+
+const hashtagNames = [
+
+    '#platformworkers',
+    '#platforms',
+    '#labourlaw',
+    '#kazakhstan',
+    '#collectivevoice',
+    '#incomestability',
+    '#retirementsecurity',
+    '#digitalwork',
+    '#platformeconomy',
+    '#workersrights',
+    '#legislation',
+    '#socialprotection',
+    '#employment',
+    '#digitalrights',
+    '#fairwork'
+
+];
+
+
+// Generate initial hashtags
+
+function createHashtag(name) {
+
+    const tag = document.createElement('div');
+
+    tag.className = 'hashtag';
+
+    tag.textContent = name;
+
+    return tag;
+
+}
+
+
+// Fill the column initially
+
+function fillHashtags() {
+
+    hashtagsTrack.innerHTML = '';
+
+    // Enough elements to cover the whole column
+    // plus an additional row below it
+
+    let i = 0;
+
+    while (
+        hashtagsTrack.scrollHeight <
+        hashtagsWindow.clientHeight + 180
+    ) {
+
+        const name =
+            hashtagNames[i % hashtagNames.length];
+
+        hashtagsTrack.appendChild(
+            createHashtag(name)
+        );
+
+        i++;
+
+    }
+
+}
+
+fillHashtags();
+
+
+// One shared animation for the entire track
+
+let hashtagPosition = 0;
+
+const hashtagSpeed = 0.35;
+
+let lastFrameTime = 0;
+
+function animateHashtags(timestamp) {
+
+    if (!lastFrameTime) {
+        lastFrameTime = timestamp;
+    }
+
+    const delta = Math.min(
+        timestamp - lastFrameTime,
+        50
+    );
+
+    lastFrameTime = timestamp;
+
+    hashtagPosition +=
+        hashtagSpeed * delta / 16.67;
+
+    hashtagsTrack.style.transform =
+        `translateY(-${hashtagPosition}px)`;
+
+
+    // Once a complete row has moved out,
+    // remove the elements from that row.
+
+    const firstTag = hashtagsTrack.firstElementChild;
+
+    if (firstTag) {
+
+        const firstRowTop =
+            firstTag.offsetTop;
+
+        const firstRowHeight =
+            firstTag.offsetHeight;
+
+        if (
+            hashtagPosition >
+            firstRowTop + firstRowHeight + 14
+        ) {
+
+            // Remove every tag belonging to the first row
+
+            const children = [
+                ...hashtagsTrack.children
+            ];
+
+            const rowTags = children.filter(tag => {
+                return tag.offsetTop === firstRowTop;
+            });
+
+            rowTags.forEach(tag => tag.remove());
+
+            // Keep the track position continuous
+
+            hashtagPosition -= firstRowHeight + 14;
+
+        }
+
+    }
+
+
+    // Add new tags at the bottom when needed
+
+    if (
+        hashtagsTrack.scrollHeight <
+        hashtagsWindow.clientHeight +
+        hashtagPosition +
+        180
+    ) {
+
+        const randomName =
+            hashtagNames[
+                Math.floor(Math.random() * hashtagNames.length)
+            ];
+
+        hashtagsTrack.appendChild(
+            createHashtag(randomName)
+        );
+
+    }
+
+    requestAnimationFrame(animateHashtags);
+
+}
+
+requestAnimationFrame(animateHashtags);
+
+
+// Recalculate layout when window size changes
+
+window.addEventListener('resize', () => {
+
+    hashtagPosition = 0;
+
+    lastFrameTime = 0;
+
+    fillHashtags();
+
+});
+
+</script>
+
+</body>
+</html>
